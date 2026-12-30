@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from dotenv import load_dotenv
 
-from models import CandidateProfile, RoleConfig
+from outreach.core.models import CandidateProfile, RoleConfig
 
 load_dotenv()
 

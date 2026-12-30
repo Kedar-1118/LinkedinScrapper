@@ -10,8 +10,8 @@ from typing import Any
 
 import pandas as pd
 
-from logger_util import get_logger
-from models import ScrapedPost
+from outreach.core.logger_util import get_logger
+from outreach.core.models import ScrapedPost
 
 logger = get_logger(__name__)
 

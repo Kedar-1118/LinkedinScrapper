@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from client_config import (
+from outreach.config.client_config import (
     DEFAULT_FOLLOWUP_DAYS,
     GLOBAL_EMAIL_SLEEP_SECONDS,
     HISTORY_CSV,
@@ -20,11 +20,11 @@ from client_config import (
     get_candidate,
     list_candidate_keys,
 )
-from csv_store import load_history, load_recruiters, now_iso, save_history
-from gmail_sender import build_attachment_filename, connect_smtp
-from llm_client import generate_text
-from logger_util import get_logger
-from models import CandidateProfile, SendResult
+from outreach.core.csv_store import load_history, load_recruiters, now_iso, save_history
+from outreach.mail.gmail_sender import build_attachment_filename, connect_smtp
+from outreach.ai.llm_client import generate_text
+from outreach.core.logger_util import get_logger
+from outreach.core.models import CandidateProfile, SendResult
 
 load_dotenv()
 logger = get_logger(__name__)

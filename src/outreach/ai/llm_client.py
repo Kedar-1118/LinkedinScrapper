@@ -11,7 +11,7 @@ from typing import Any
 import requests
 from dotenv import load_dotenv
 
-from logger_util import get_logger
+from outreach.core.logger_util import get_logger
 
 load_dotenv()
 logger = get_logger(__name__)

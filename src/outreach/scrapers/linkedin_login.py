@@ -8,8 +8,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from client_config import SESSION_PATH
-from logger_util import get_logger
+from outreach.config.client_config import SESSION_PATH
+from outreach.core.logger_util import get_logger
 
 load_dotenv()
 logger = get_logger(__name__)

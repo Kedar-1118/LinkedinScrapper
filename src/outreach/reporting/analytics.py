@@ -9,8 +9,8 @@ from typing import Any
 
 import pandas as pd
 
-from client_config import ANALYTICS_OUTPUT, HISTORY_CSV, RECRUITERS_CSV
-from csv_store import load_history, load_recruiters
+from outreach.config.client_config import ANALYTICS_OUTPUT, HISTORY_CSV, RECRUITERS_CSV
+from outreach.core.csv_store import load_history, load_recruiters
 
 
 def compute_metrics(recruiters_df: pd.DataFrame, history_df: pd.DataFrame) -> dict[str, Any]:

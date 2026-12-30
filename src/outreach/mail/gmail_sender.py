@@ -13,7 +13,7 @@ from typing import Callable
 
 from dotenv import load_dotenv
 
-from client_config import (
+from outreach.config.client_config import (
     DEDUP_MODE,
     GLOBAL_EMAIL_SLEEP_SECONDS,
     HISTORY_CSV,
@@ -22,17 +22,17 @@ from client_config import (
     SCRATCH_DIR,
     get_candidate,
 )
-from csv_store import (
+from outreach.core.csv_store import (
     append_history_record,
     is_already_contacted,
     load_history,
     now_iso,
     update_recruiter_status,
 )
-from logger_util import get_logger
-from models import CandidateProfile, CustomizationResult, ScrapedPost, SendResult
-from resume_customizer import customize_resume as default_customize_resume
-from resume_customizer import sanitize_filename_token
+from outreach.core.logger_util import get_logger
+from outreach.core.models import CandidateProfile, CustomizationResult, ScrapedPost, SendResult
+from outreach.ai.resume_customizer import customize_resume as default_customize_resume
+from outreach.ai.resume_customizer import sanitize_filename_token
 
 load_dotenv()
 logger = get_logger(__name__)

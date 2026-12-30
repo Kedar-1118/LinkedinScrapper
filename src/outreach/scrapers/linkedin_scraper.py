@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from urllib.parse import quote_plus, urlsplit, urlunsplit
 
-from client_config import (
+from outreach.config.client_config import (
     BENCH_EXCLUSION_PHRASES,
     NON_USA_INDICATORS,
     RECRUITERS_CSV,
@@ -17,9 +17,9 @@ from client_config import (
     USA_EXPLICIT_INDICATORS,
     get_role_config,
 )
-from csv_store import now_iso, upsert_scraped_posts
-from logger_util import get_logger
-from models import RoleConfig, ScrapedPost
+from outreach.core.csv_store import now_iso, upsert_scraped_posts
+from outreach.core.logger_util import get_logger
+from outreach.core.models import RoleConfig, ScrapedPost
 
 logger = get_logger(__name__)
 

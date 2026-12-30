@@ -7,7 +7,7 @@ import threading
 import time
 from pathlib import Path
 
-from logger_util import get_logger
+from outreach.core.logger_util import get_logger
 
 logger = get_logger(__name__)
 

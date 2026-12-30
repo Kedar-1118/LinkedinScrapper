@@ -11,11 +11,11 @@ import time
 from pathlib import Path
 from typing import Any
 
-from client_config import ALLOW_UNCUSTOMIZED_FALLBACK, SCRATCH_DIR
-from llm_client import generate_json
-from lock_util import WordCOMLock
-from logger_util import get_logger
-from models import CandidateProfile, CustomizationResult
+from outreach.config.client_config import ALLOW_UNCUSTOMIZED_FALLBACK, SCRATCH_DIR
+from outreach.ai.llm_client import generate_json
+from outreach.core.lock_util import WordCOMLock
+from outreach.core.logger_util import get_logger
+from outreach.core.models import CandidateProfile, CustomizationResult
 
 logger = get_logger(__name__)
 

@@ -12,8 +12,8 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
-from analytics import compute_metrics, generate_html_report
-from csv_store import (
+from outreach.reporting.analytics import compute_metrics, generate_html_report
+from outreach.core.csv_store import (
     HISTORY_COLUMNS,
     RECRUITERS_COLUMNS,
     append_history_record,
@@ -21,19 +21,19 @@ from csv_store import (
     is_already_contacted,
     upsert_scraped_posts,
 )
-from followup_sender import find_eligible_followups
-from gmail_sender import build_attachment_filename, build_jd_hook
-from imap_reply_detector import extract_sender_email, get_oldest_unreplied_date
-from linkedin_scraper import (
+from outreach.mail.followup_sender import find_eligible_followups
+from outreach.mail.gmail_sender import build_attachment_filename, build_jd_hook
+from outreach.mail.imap_reply_detector import extract_sender_email, get_oldest_unreplied_date
+from outreach.scrapers.linkedin_scraper import (
     build_search_query,
     clean_post_url,
     extract_emails_from_text,
     is_usa_job,
     matches_strict_filter,
 )
-from llm_client import _strip_json_fences, generate_json
-from lock_util import WordCOMLock
-from models import RoleConfig, ScrapedPost
+from outreach.ai.llm_client import _strip_json_fences, generate_json
+from outreach.core.lock_util import WordCOMLock
+from outreach.core.models import RoleConfig, ScrapedPost
 
 
 # ---------------------------------------------------------------------------
@@ -136,9 +136,9 @@ def test_strip_json_fences():
 
 def test_generate_json_fallback_chain():
     with (
-        patch("llm_client._call_gemini", side_effect=RuntimeError("no key")),
+        patch("outreach.ai.llm_client._call_gemini", side_effect=RuntimeError("no key")),
         patch(
-            "llm_client._call_groq",
+            "outreach.ai.llm_client._call_groq",
             return_value='```json\n{"rewritten_summary":"s","rewritten_paragraphs":[],"rewritten_skills":[]}\n```',
         ),
     ):

@@ -12,9 +12,9 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from client_config import DEFAULT_IMAP_LOOKBACK_DAYS, HISTORY_CSV
-from csv_store import load_history, save_history
-from logger_util import get_logger
+from outreach.config.client_config import DEFAULT_IMAP_LOOKBACK_DAYS, HISTORY_CSV
+from outreach.core.csv_store import load_history, save_history
+from outreach.core.logger_util import get_logger
 
 load_dotenv()
 logger = get_logger(__name__)

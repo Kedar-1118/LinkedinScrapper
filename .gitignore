@@ -1,0 +1,34 @@
+# --- Secrets & Auth ---
+.env
+session.json
+
+# --- Local Databases & Runtime Data ---
+recruiters.csv
+email_sent_history.csv
+analytics_report.html
+*.lock
+
+# --- Client Assets & Temp Files ---
+clients/
+scratch/
+logs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -125,11 +125,13 @@ def _call_openrouter(prompt: str, json_mode: bool = False, timeout_s: int = DEFA
     )
 
 
-_PROVIDER_CALLERS = {
-    "gemini": _call_gemini,
-    "groq": _call_groq,
-    "openrouter": _call_openrouter,
-}
+def _get_provider_caller(provider: str):
+    mapping = {
+        "gemini": _call_gemini,
+        "groq": _call_groq,
+        "openrouter": _call_openrouter,
+    }
+    return mapping.get(provider)
 
 
 def _invoke_with_retry(
@@ -139,7 +141,9 @@ def _invoke_with_retry(
     timeout_s: int = DEFAULT_TIMEOUT_S,
     max_retries: int = 2,
 ) -> str:
-    caller = _PROVIDER_CALLERS[provider]
+    caller = _get_provider_caller(provider)
+    if caller is None:
+        raise RuntimeError(f"Unknown LLM provider: {provider}")
     backoffs = (2.0, 5.0)
     last_exc: Exception | None = None
 
@@ -184,7 +188,7 @@ def generate_text(
     errors: list[str] = []
 
     for provider in chain:
-        if provider not in _PROVIDER_CALLERS:
+        if _get_provider_caller(provider) is None:
             continue
         try:
             output = _invoke_with_retry(provider, prompt, json_mode=False, timeout_s=timeout_s)
@@ -212,7 +216,7 @@ def generate_json(
     errors: list[str] = []
 
     for provider in chain:
-        if provider not in _PROVIDER_CALLERS:
+        if _get_provider_caller(provider) is None:
             continue
         try:
             raw = _invoke_with_retry(provider, prompt, json_mode=True, timeout_s=timeout_s)
